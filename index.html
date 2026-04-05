@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Policy – Simple Stopwatch</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f3ee;
+      --surface: #ffffff;
+      --accent: #1a1a2e;
+      --accent2: #e8b84b;
+      --text: #2c2c2c;
+      --muted: #7a7a7a;
+      --border: #e2ddd5;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    /* Header */
+    header {
+      background: var(--accent);
+      color: white;
+      padding: 60px 24px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '⏱';
+      position: absolute;
+      font-size: 200px;
+      opacity: 0.04;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .app-badge {
+      display: inline-block;
+      background: var(--accent2);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    header p {
+      color: rgba(255,255,255,0.55);
+      font-size: 14px;
+      font-weight: 300;
+    }
+
+    /* Main layout */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* Intro card */
+    .intro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 40px;
+      border-left: 4px solid var(--accent2);
+    }
+
+    .intro-card p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .intro-card strong {
+      color: var(--text);
+    }
+
+    /* Section */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 20px;
+      transition: box-shadow 0.2s;
+    }
+
+    .section:hover {
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .section-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .section h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--accent);
+    }
+
+    .section p {
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: #555;
+    }
+
+    /* No data badge */
+    .no-data-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e8f5e9;
+      color: #2e7d32;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-top: 12px;
+    }
+
+    /* Effective date */
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 32px;
+      margin-bottom: 40px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .meta-bar span strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Contact */
+    .contact-card {
+      background: var(--accent);
+      border-radius: 16px;
+      padding: 36px 32px;
+      text-align: center;
+      color: white;
+      margin-top: 40px;
+    }
+
+    .contact-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .contact-card p {
+      color: rgba(255,255,255,0.55);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .contact-card a {
+      display: inline-block;
+      background: var(--accent2);
+      color: var(--accent);
+      font-weight: 500;
+      font-size: 14px;
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .contact-card a:hover { opacity: 0.85; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 500px) {
+      .section, .intro-card { padding: 24px 20px; }
+      header { padding: 48px 20px 36px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="app-badge">Simple Stopwatch</div>
+  <h1>Privacy Policy</h1>
+  <p>Last updated: April 5, 2026</p>
+</header>
+
+<main>
+
+  <div class="meta-bar">
+    <span><strong>Developer:</strong> Jamana Devi</span>
+    <span><strong>App:</strong> Simple Stopwatch</span>
+    <span><strong>Effective:</strong> April 5, 2026</span>
+    <span><strong>Contact:</strong> j7858285@gmail.com</span>
+  </div>
+
+  <div class="intro-card">
+    <p>
+      Jamana Devi built the <strong>Simple Stopwatch</strong> app as a free app. This SERVICE is provided by Jamana Devi at no cost and is intended for use as is. This page informs visitors about our policies regarding the collection, use, and disclosure of personal information for anyone who uses this app.
+    </p>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🔒</div>
+      <h2>Information Collection & Use</h2>
+    </div>
+    <p>
+      Simple Stopwatch does <strong>not collect, store, or transmit any personal information</strong> from its users. The app functions entirely on your device without requiring any user account, login, or personal data. No data is sent to any server.
+    </p>
+    <span class="no-data-badge">✅ No data collected</span>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🍪</div>
+      <h2>Cookies</h2>
+    </div>
+    <p>
+      This app does not use cookies. No tracking cookies or similar technologies are employed in Simple Stopwatch.
+    </p>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📍</div>
+      <h2>Location Information</h2>
+    </div>
+    <p>
+      Simple Stopwatch does not request, access, or use your device's location information at any time.
+    </p>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📱</div>
+      <h2>Device Information</h2>
+    </div>
+    <p>
+      The app does not collect any information from your device. No device identifiers, hardware information, or system data is accessed or stored.
+    </p>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🔗</div>
+      <h2>Third-Party Services</h2>
+    </div>
+    <p>
+      Simple Stopwatch does not integrate any third-party services, SDKs, analytics tools, or advertising networks. Your usage is entirely private and local to your device.
+    </p>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">👶</div>
+      <h2>Children's Privacy</h2>
+    </div>
+    <p>
+      This app does not collect any data from anyone, including children under the age of 13. Since no personal information is collected, the app is safe for all age groups. If you are a parent or guardian with concerns, feel free to contact us.
+    </p>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🔐</div>
+      <h2>Security</h2>
+    </div>
+    <p>
+      Since Simple Stopwatch does not collect or transmit any personal data, there is no user data at risk. The app operates entirely offline and locally on your device.
+    </p>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📝</div>
+      <h2>Changes to This Privacy Policy</h2>
+    </div>
+    <p>
+      We may update this Privacy Policy from time to time. Any changes will be reflected on this page with an updated effective date. You are advised to review this page periodically. Continued use of the app after changes are posted constitutes acceptance of the updated policy.
+    </p>
+  </div>
+
+  <div class="contact-card">
+    <h3>Questions or Concerns?</h3>
+    <p>If you have any questions about this Privacy Policy, feel free to reach out.</p>
+    <a href="mailto:j7858285@gmail.com">j7858285@gmail.com</a>
+  </div>
+
+</main>
+
+<footer>
+  © 2026 Jamana Devi · Simple Stopwatch · All rights reserved
+</footer>
+
+</body>
+</html>
